@@ -3,82 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roleta Vegas Pro - Luís Dev</title>
+    <title>Jackpot Moçambique - M-Pesa & e-Mola</title>
     <style>
-        :root { --gold: #ffcc00; --dark: #0a0a0a; --green: #25D366; }
-        body { font-family: 'Poppins', sans-serif; background: var(--dark); color: white; margin: 0; text-align: center; overflow: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        :root { --gold: #ffcc00; --red-mpesa: #e60000; --orange-emola: #ff6600; --dark: #0a0a0a; }
+        body { font-family: 'Poppins', sans-serif; background: var(--dark); color: white; margin: 0; text-align: center; overflow-x: hidden; }
         
-        .tela { display: none; padding: 20px; flex-direction: column; align-items: center; justify-content: center; flex: 1; }
+        .tela { display: none; padding: 20px; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
         .ativa { display: flex; }
 
-        /* DESIGN DO TUTORIAL */
-        #tela-tutorial { background: radial-gradient(circle, #222, #000); }
-        .progresso { width: 80%; height: 8px; background: #333; border-radius: 10px; margin-top: 30px; border: 1px solid var(--gold); overflow: hidden; }
-        .barra { width: 0%; height: 100%; background: var(--gold); animation: load 8s linear forwards; }
-        @keyframes load { to { width: 100%; } }
-
-        /* LOGIN */
-        .card { background: #111; padding: 30px; border-radius: 20px; border: 1px solid var(--gold); width: 85%; max-width: 350px; }
+        /* DESIGN DO LOGIN / PAGAMENTO */
+        .card { background: #111; padding: 25px; border-radius: 20px; border: 1px solid var(--gold); width: 90%; max-width: 400px; box-shadow: 0 0 20px rgba(255, 204, 0, 0.1); }
+        .metodos { display: flex; justify-content: space-around; margin: 20px 0; }
+        .metodo-box { padding: 10px; border-radius: 10px; border: 1px solid #333; font-size: 12px; width: 45%; }
+        .mpesa { border-top: 4px solid var(--red-mpesa); }
+        .emola { border-top: 4px solid var(--orange-emola); }
+        
         input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 10px; border: 1px solid #333; background: #000; color: white; text-align: center; font-size: 16px; box-sizing: border-box; }
-        .btn { width: 100%; padding: 15px; border-radius: 30px; border: none; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 15px; text-transform: uppercase; }
+        .btn { width: 100%; padding: 15px; border-radius: 30px; border: none; font-weight: bold; cursor: pointer; font-size: 15px; text-transform: uppercase; margin-top: 10px; }
         .btn-gold { background: var(--gold); color: black; }
-        .btn-green { background: var(--green); color: white; display: none; margin-top: 20px; }
-
+        
         /* ROLETA */
         .roulette-wrapper { position: relative; width: 300px; height: 300px; margin: 20px auto; }
         .seta { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 30px; height: 40px; background: var(--gold); clip-path: polygon(50% 100%, 0 0, 100% 0); z-index: 10; border: 2px solid white; }
-        canvas { border-radius: 50%; border: 5px solid #444; background: #111; }
+        canvas { border-radius: 50%; border: 5px solid #333; box-shadow: 0 0 30px rgba(0,0,0,1); }
         
-        .header-jogo { width: 100%; display: flex; justify-content: space-around; padding: 15px; color: var(--gold); font-weight: bold; }
+        .header-jogo { width: 100%; display: flex; justify-content: space-around; padding: 15px; color: var(--gold); font-weight: bold; position: fixed; top: 0; background: rgba(0,0,0,0.8); z-index: 100; }
+        .btn-green { background: #25D366; color: white; margin-top: 15px; display: none; }
     </style>
 </head>
 <body>
 
 <div id="tela-tutorial" class="tela ativa">
-    <h1 style="color: var(--gold); text-shadow: 0 0 10px gold;">SORTEIO A CARREGAR...</h1>
+    <h1 style="color: var(--gold);">ROLETA NACIONAL 🇲🇿</h1>
+    <p style="font-size: 14px; color: #888;">Jackpot disponível em todo Moçambique</p>
     <div class="roulette-wrapper">
-        <div class="seta"></div>
         <canvas id="canvas-tutorial" width="300" height="300"></canvas>
     </div>
-    <div class="progresso"><div class="barra"></div></div>
-    <p style="margin-top: 15px; font-size: 12px; color: #aaa;">Sincronizando prémio de 26.000 MT</p>
+    <div style="width: 200px; height: 6px; background: #222; border-radius: 10px; overflow: hidden; margin-top: 20px;">
+        <div style="width: 0%; height: 100%; background: var(--gold); animation: load 8s linear forwards;"></div>
+    </div>
+    <p style="margin-top: 15px; font-size: 12px; color: #555;">Sincronizando com e-Mola e M-Pesa...</p>
 </div>
 
 <div id="tela-login" class="tela">
     <div class="card">
-        <h2 style="color: var(--gold);">ACESSO VIP</h2>
-        <input type="number" id="phone" placeholder="Número e-Mola">
+        <h2 style="color: var(--gold); margin-bottom: 5px;">JOGAR AGORA</h2>
+        <p style="font-size: 12px; color: #aaa; margin-bottom: 20px;">Entrada: 10.00 MT</p>
+        
+        <div class="metodos">
+            <div class="metodo-box mpesa">
+                <b style="color: var(--red-mpesa);">M-PESA</b><br>
+                Agente: <b>407217</b>
+            </div>
+            <div class="metodo-box emola">
+                <b style="color: var(--orange-emola);">e-Mola</b><br>
+                Conta: <b>872343542</b>
+            </div>
+        </div>
+
+        <input type="number" id="phone" placeholder="Teu número de telefone">
         <input type="password" id="senha" placeholder="Senha de Acesso">
-        <button class="btn btn-gold" onclick="validarEntrada()">ENTRAR NO CLUBE</button>
-        <p style="font-size: 11px; color: #777; margin-top: 15px;">Paga 10 MT para <b>872343542</b> para receber a tua senha única.</p>
-        <a href="https://wa.me/258872343542?text=Luís,%20fiz%20o%20pagamento%20e%20quero%20a%20senha" style="color: var(--green); text-decoration: none; font-size: 13px; font-weight: bold;">FALAR COM LUÍS DEV 📲</a>
+        
+        <button class="btn btn-gold" onclick="validarEntrada()">VALIDAR JOGADA</button>
+        
+        <p style="font-size: 11px; color: #666; margin-top: 15px;">
+            Pague 10 MT via M-Pesa ou e-Mola e envie o comprovativo para o WhatsApp para receber a sua senha única.
+        </p>
+        <a href="https://wa.me/258872343542?text=Fiz%20o%20pagamento%20de%2010MT.%20Quero%20a%20minha%20senha!" style="color: #25D366; text-decoration: none; font-weight: bold; font-size: 13px;">ENVIAR COMPROVATIVO 📲</a>
     </div>
 </div>
 
 <div id="tela-jogo" class="tela">
     <div class="header-jogo">
         <span>SALDO: <span id="saldo-val">0.00</span> MT</span>
-        <span id="user-display" style="font-size: 10px; opacity: 0.5;"></span>
+        <span id="user-info" style="font-size: 10px; color: #666;"></span>
     </div>
-    <div class="roulette-wrapper">
+
+    <div class="roulette-wrapper" style="margin-top: 60px;">
         <div class="seta"></div>
         <canvas id="canvas-jogo" width="300" height="300"></canvas>
     </div>
-    <button id="btnSpin" class="btn btn-gold" style="width: 280px;" onclick="jogar()">GIRAR (10 MT)</button>
+
+    <button id="btnSpin" class="btn btn-gold" style="width: 280px;" onclick="jogar()">GIRAR ROLETA (10 MT)</button>
     <button id="btnLevantamento" class="btn btn-green" onclick="fazerLevantamento()">💰 LEVANTAR PRÉMIO</button>
-    <div id="msg-status" style="margin-top: 15px; color: #00ff00; font-size: 12px; font-weight: bold; height: 20px;"></div>
+    <div id="msg-status" style="margin-top: 20px; color: #00ff00; font-size: 13px; font-weight: bold; height: 20px;"></div>
 </div>
 
 <script>
     const premios = ["BOA SORTE", "20 MT", "50 MT", "BOA SORTE", "100 MT", "26.000 MT", "BOA SORTE", "1000 MT"];
-    // Cores mais vivas para não ficar "preto"
-    const coresVivas = ["#1a1a1a", "#ffcc00", "#333333", "#1a1a1a", "#ffcc00", "#ff0000", "#1a1a1a", "#ffcc00"];
+    const cores = ["#1a1a1a", "#ffcc00", "#333333", "#1a1a1a", "#ffcc00", "#e60000", "#1a1a1a", "#ffcc00"];
     
     let anguloTut = 0;
     let anguloJogo = 0;
     let saldo = 0;
     let contadorInvisivel = parseInt(localStorage.getItem('jogadas_total')) || 0;
-    const SENHA_MESTRA = "2006"; 
+    const SENHA_MESTRA = "2006"; // Podes mudar no GitHub quando quiseres
 
     function desenhar(id, ang) {
         const canva = document.getElementById(id);
@@ -87,9 +106,9 @@
         const arco = Math.PI / 4;
         ctx.clearRect(0,0,300,300);
         for (let i = 0; i < 8; i++) {
-            ctx.fillStyle = coresVivas[i];
+            ctx.fillStyle = cores[i];
             ctx.beginPath(); ctx.moveTo(150, 150); ctx.arc(150, 150, 145, ang + i*arco, ang + (i+1)*arco); ctx.fill();
-            ctx.strokeStyle = "#444"; ctx.stroke();
+            ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.stroke();
             ctx.save();
             ctx.translate(150 + Math.cos(ang + i*arco + arco/2)*110, 150 + Math.sin(ang + i*arco + arco/2)*110);
             ctx.rotate(ang + i*arco + arco/2 + Math.PI/2);
@@ -99,7 +118,6 @@
         }
     }
 
-    // ANIMAÇÃO DO TUTORIAL (CORRIGIDA)
     function loopTutorial() {
         anguloTut += 0.02;
         desenhar("canvas-tutorial", anguloTut);
@@ -107,8 +125,6 @@
             requestAnimationFrame(loopTutorial);
         }
     }
-    
-    // Inicia o desenho assim que carrega
     window.onload = loopTutorial;
 
     setTimeout(() => {
@@ -120,10 +136,10 @@
         if(document.getElementById('senha').value === SENHA_MESTRA) {
             document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
             document.getElementById('tela-jogo').classList.add('ativa');
-            document.getElementById('user-display').innerText = "CONTA: " + document.getElementById('phone').value;
+            document.getElementById('user-info').innerText = "CONTA: " + document.getElementById('phone').value;
             desenhar("canvas-jogo", anguloJogo);
             iniciarFakes();
-        } else { alert("Senha incorreta!"); }
+        } else { alert("Senha incorreta ou já utilizada! Solicite nova senha ao Luís Dev."); }
     }
 
     function jogar() {
@@ -131,6 +147,7 @@
         contadorInvisivel++;
         localStorage.setItem('jogadas_total', contadorInvisivel);
 
+        // LÓGICA DE GANHO (BLOQUEIO DE 50 JOGADAS)
         let indice = (contadorInvisivel < 50) ? [0, 3, 6][Math.floor(Math.random()*3)] : (Math.random() < 0.1 ? 1 : 0);
         
         let voltas = 10;
@@ -150,22 +167,29 @@
                     document.getElementById('saldo-val').innerText = saldo.toFixed(2);
                     document.getElementById('btnLevantamento').style.display = 'block';
                 }
-                setTimeout(() => { location.reload(); }, 1000);
+                setTimeout(() => { location.reload(); }, 1500);
             }
         }
         requestAnimationFrame(anim);
     }
 
     function fazerLevantamento() {
-        window.location.href = `https://wa.me/258872343542?text=Ganhei%20${saldo}MT%20na%20roleta!`;
+        let n = document.getElementById('phone').value;
+        window.location.href = `https://wa.me/258872343542?text=Ganhei%20${saldo}MT%20na%20roleta%20com%20o%20número%20${n}.%20Quero%20o%20meu%20pagamento!`;
     }
 
     function iniciarFakes() {
+        const nomes = ["Marta S.", "José M.", "Artur B.", "Delfina G.", "Nelson W."];
         setInterval(() => {
-            const nomes = ["Delfina", "Artur", "Sérgio", "Marta"];
-            document.getElementById('msg-status').innerText = "🏆 " + nomes[Math.floor(Math.random()*4)] + " ganhou agora!";
+            const n = nomes[Math.floor(Math.random()*nomes.length)];
+            document.getElementById('msg-status').innerText = `🏆 ${n} GANHOU NA ROLETA!`;
         }, 4000);
     }
 </script>
+
+<style>
+    @keyframes load { to { width: 100%; } }
+</style>
+
 </body>
 </html>
